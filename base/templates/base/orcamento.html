@@ -1,0 +1,42 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h2 style="text-align: center;">COMPROVANTE DE COMPRA</h2>
+    <p><strong>Nota Fiscal:</strong> {{ compra.nota_fiscal }}</p>
+    <p><strong>Fornecedor:</strong> {{ compra.Fornecedor.nome }}</p>
+    <p><strong>Data:</strong> {{ compra.data|date:"d/m/Y" }}</p>
+    
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px;">Material</th>
+                <th style="border: 1px solid #ddd; padding: 8px;">Preço</th>
+                <th style="border: 1px solid #ddd; padding: 8px;">Qtd</th>
+                <th style="border: 1px solid #ddd; padding: 8px;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">{{ produto.material.nome }}</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">R$ {{ produto.preco }}</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">{{ produto.quantidade }}</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">R$ {{ produto.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" style="text-align: right;"><strong>TOTAL:</strong></td>
+                <td><strong>R$ {{ total }}</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+    
+    <div style="text-align: center; margin-top: 50px;">
+        <p>IMPERATRIZ-MA, {{ compra.data|date:"d/m/Y" }}</p>
+        <p>Obrigado pela compra!</p>
+    </div>
+</div>
+{% endblock %}
